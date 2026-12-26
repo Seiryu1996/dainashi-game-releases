@@ -1,0 +1,23 @@
+{
+  "name": "台無しゲーム",
+  "short_name": "台無し",
+  "description": "静かで、立派で、大切な場を、好きなように台無しにする3Dのいたずらゲーム。ブラウザですぐ遊べます。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d5301f",
+  "theme_color": "#d5301f",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

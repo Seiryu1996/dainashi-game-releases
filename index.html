@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>台無しゲーム</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="base/style.css?v=1.0.0">
+<link rel="stylesheet" href="base/touch.css?v=1.0.0">
+<meta name="description" content="静かで、立派で、大切な場を、好きなように台無しにする3Dのいたずらゲーム。ブラウザですぐ遊べます。">
+<meta name="theme-color" content="#d5301f">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="台無しゲーム">
+<meta property="og:description" content="静かで、立派で、大切な場を、好きなように台無しにする3Dのいたずらゲーム。ブラウザですぐ遊べます。">
+<meta property="og:url" content="https://seiryu1996.github.io/dainashi-game-releases/">
+<meta property="og:image" content="https://seiryu1996.github.io/dainashi-game-releases/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main id="menu">
+  <header><h1>台無し</h1><p>静かで、立派で、大切な場を選んでください。あとは手が勝手に動きます。</p></header>
+  <div id="posters"></div>
+  <p id="note">マウスでもタッチでも遊べます。音を出すと何倍も楽しくなります。登場するのは全員おとなで、架空の人物です。</p>
+</main>
+<section id="play" hidden>
+  <canvas id="cv"></canvas>
+  <div id="bub"></div>
+  <div id="flash"></div>
+  <div id="hud">
+    <div id="top">
+      <div id="meter"><span>台無し度</span><b id="pct">0<i>%</i></b><div id="bar"><i></i></div></div>
+      <div id="status"><b id="st1"></b><span id="st2"></span></div>
+      <div id="btns"><button id="bMute" aria-label="音を消す"></button><button id="bEnd">終える</button></div>
+    </div>
+    <div id="bottom">
+      <div id="chips" hidden></div>
+      <p id="hint"></p>
+      <div id="row"><button id="bL" aria-label="左の席へ"></button><button id="bBack" aria-label="うしろを見る"></button><button id="bR" aria-label="右の席へ"></button><div id="tools"></div></div>
+    </div>
+  </div>
+  <div id="load"><b id="ldT"></b><div><i id="ldB"></i></div><p id="ldS"></p></div>
+  <div id="intro" hidden><h2 id="inT"></h2><p id="inS"></p><button id="inGo">席につく</button><p id="inK"></p></div>
+  <div id="fade"><p></p></div>
+  <div id="result" hidden></div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script src="base/audio.js?v=1.0.0"></script>
+<script type="module">
+  import * as CANNON from 'https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js';
+  window.CANNON = CANNON;
+  const add = s => new Promise((ok, ng) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = () => ng(new Error(s + ' を読み込めませんでした')); document.body.append(e); });
+  try { for (const f of ['base/core.js?v=1.0.0', 'base/people.js?v=1.0.0', 'base/tools.js?v=1.0.0', 'base/ui.js?v=1.0.0', 'base/touch.js?v=1.0.0', 'stages/index.js?v=1.0.0']) await add(f); D.boot(); }
+  catch (e) { document.getElementById('note').textContent = '読み込みに失敗しました。ページを開き直してください。(' + e.message + ')'; }
+</script>
+</body>
+</html>
